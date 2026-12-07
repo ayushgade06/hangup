@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #5b6678;
+  --paper: #fafaf7;
+  --card: #ffffff;
+  --line: #e4e4de;
+  --safe: #047857; /* 5.5:1 with white (AA) */
+  --safe-ink: #046c4e;
+  --safe-wash: #e8f6f0;
+  --danger: #e02424;
+  --danger-ink: #b91c1c;
+  --warn: #f59e0b;
+  --warn-ink: #92400e;
+  --warn-wash: #fdf3e1;
+  --villain: #6d28d9;
+  --villain-wash: #f1ebfc;
+  --nani: #b45309;
+  --nani-wash: #fdf1dc;
+  --phone: #0b1220;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-safe: var(--safe);
+  --color-safe-ink: var(--safe-ink);
+  --color-safe-wash: var(--safe-wash);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-wash: var(--warn-wash);
+  --color-villain: var(--villain);
+  --color-villain-wash: var(--villain-wash);
+  --color-nani: var(--nani);
+  --color-nani-wash: var(--nani-wash);
+  --color-phone: var(--phone);
+  --font-sans: var(--font-noto), var(--font-noto-deva), system-ui, sans-serif;
+  --animate-ring: ring 1.6s ease-out infinite;
+  --animate-shake: shake 0.9s ease-in-out infinite;
+}
+
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgb(14 159 110 / 0.45); }
+  70% { box-shadow: 0 0 0 22px rgb(14 159 110 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(14 159 110 / 0); }
+}
+@keyframes shake {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30%, 50% { transform: rotate(-9deg); }
+  20%, 40% { transform: rotate(9deg); }
+}
+
+html {
+  font-size: 18px;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--warn-wash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; }
+}
