@@ -46,3 +46,7 @@ playwright-report/
 test-results/
 !.env.example
 tsconfig.tsbuildinfo
+
+.vercel
+.env*
+!.env.example
